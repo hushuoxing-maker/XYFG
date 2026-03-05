@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园清新风格文化墙 · 20组提示词生成器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #b5d3c6;
+            font-family: 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .generator-card {
+            max-width: 1400px;
+            width: 100%;
+            background: #fefdf8;
+            border-radius: 40px;
+            box-shadow: 0 30px 60px rgba(70, 100, 80, 0.2);
+            overflow: hidden;
+            border: 1px solid #cde0d7;
+        }
+
+        .header {
+            background: #7fb7a5;
+            padding: 28px 40px;
+            color: #ffffff;
+            border-bottom: 4px solid #f9e57c;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header p {
+            font-size: 16px;
+            color: #f0f7e8;
+            font-weight: 300;
+            border-left: 3px solid #f9e57c;
+            padding-left: 20px;
+        }
+
+        .main {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .input-section {
+            flex: 1.2;
+            min-width: 380px;
+            background: #ffffff;
+            padding: 40px 35px;
+            border-right: 1px solid #d0e5db;
+        }
+
+        .input-section h2 {
+            font-size: 24px;
+            font-weight: 500;
+            color: #3f7b6e;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #f3d779;
+            padding-bottom: 15px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 16px;
+            font-weight: 600;
+            color: #4a7c6f;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .input-group input, .input-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 15px;
+            background: #fafcf9;
+            border: 1px solid #c0dbd0;
+            border-radius: 8px;
+            transition: 0.2s;
+            font-family: inherit;
+            color: #2e5a4f;
+        }
+
+        .input-group input:focus, .input-group textarea:focus {
+            border-color: #7fb7a5;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(127, 183, 165, 0.2);
+        }
+
+        .input-group textarea {
+            min-height: 160px;
+            resize: vertical;
+        }
+
+        .generate-btn {
+            background: #7fb7a5;
+            border: none;
+            width: 100%;
+            padding: 18px;
+            font-size: 20px;
+            font-weight: 500;
+            color: #ffffff;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 20px;
+            border-bottom: 3px solid #f9e57c;
+        }
+
+        .generate-btn:hover {
+            background: #5f9b8a;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(80, 130, 110, 0.2);
+        }
+
+        .output-section {
+            flex: 2;
+            background: #fefdf8;
+            padding: 40px 35px;
+            max-height: 800px;
+            overflow-y: auto;
+        }
+
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .output-header h2 {
+            font-size: 24px;
+            font-weight: 500;
+            color: #3f7b6e;
+        }
+
+        .badge {
+            background: #f9e57c;
+            color: #3f7b6e;
+            padding: 6px 20px;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .prompts-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .prompt-item {
+            background: #ffffff;
+            border: 1px solid #d0e5db;
+            border-radius: 16px;
+            padding: 20px 25px;
+            transition: 0.2s;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        .prompt-item:hover {
+            border-color: #7fb7a5;
+            box-shadow: 0 5px 15px rgba(120, 170, 150, 0.1);
+        }
+
+        .prompt-number {
+            font-size: 14px;
+            font-weight: 600;
+            color: #7fb7a5;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .prompt-text {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #3f5c53;
+            margin-bottom: 15px;
+            padding-right: 100px;
+        }
+
+        .copy-btn {
+            background: #f0faf2;
+            color: #3f7b6e;
+            border: none;
+            border-radius: 30px;
+            padding: 8px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid #b0d5c5;
+            position: absolute;
+            bottom: 20px;
+            right: 25px;
+        }
+
+        .copy-btn:hover {
+            background: #7fb7a5;
+            color: #ffffff;
+            border-color: #f9e57c;
+        }
+
+        .copy-btn.copied {
+            background: #4caf50;
+            color: white;
+            border-color: #388e3c;
+        }
+
+        .footer-note {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #9bc0b2;
+            text-align: right;
+            border-top: 1px dashed #d0e5db;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="generator-card">
+        <div class="header">
+            <h1>校园清新风格 · 文化墙提示词生成器</h1>
+            <p>明亮阳光 · 清爽简洁 · 适合教育环境 · 可施工落地 · 20组正立面效果图提示词</p>
+        </div>
+
+        <div class="main">
+            <div class="input-section">
+                <h2>输入场景与内容</h2>
+                
+                <div class="input-group">
+                    <label>空间类型</label>
+                    <input type="text" id="spaceType" value="小学教学楼走廊" placeholder="例：小学教学楼走廊 / 初中部大厅">
+                </div>
+
+                <div class="input-group">
+                    <label>文化墙主题</label>
+                    <input type="text" id="theme" value="快乐学习 · 向阳生长" placeholder="例：快乐学习 · 向阳生长">
+                </div>
+
+                <div class="input-group">
+                    <label>内文核心词 (校训、理念、板块名称等)</label>
+                    <textarea id="content" rows="6">阳光 · 自信 · 乐学 · 善思 · 友爱 · 向上 · 探索 · 创造 · 感恩 · 担当</textarea>
+                </div>
+
+                <button class="generate-btn" id="generateBtn">生成 20 组校园清新风格提示词</button>
+            </div>
+
+            <div class="output-section" id="outputSection">
+                <div class="output-header">
+                    <h2>20组正立面提示词</h2>
+                    <span class="badge" id="countDisplay">0 / 20</span>
+                </div>
+                <div class="prompts-grid" id="promptsList">
+                    <div class="prompt-item" style="background: #f5fcf5; text-align: center; padding: 40px;">
+                        <div class="prompt-number">点击生成按钮</div>
+                        <div class="prompt-text" style="color: #9bc0b2;">将显示20组校园清新风格文化墙AI提示词</div>
+                    </div>
+                </div>
+                <div class="footer-note">
+                    ⚡ 每组均为完整描述 · 可直接用于即梦AI / MidJourney · 正面完全展示
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const spaceTypeInput = document.getElementById('spaceType');
+            const themeInput = document.getElementById('theme');
+            const contentInput = document.getElementById('content');
+            const generateBtn = document.getElementById('generateBtn');
+            const promptsListDiv = document.getElementById('promptsList');
+            const countDisplay = document.getElementById('countDisplay');
+
+            function setLoading() {
+                promptsListDiv.innerHTML = `<div class="prompt-item" style="background: #f5fcf5; text-align: center; padding: 40px;"><div class="prompt-number">⏳</div><div class="prompt-text" style="color: #9bc0b2;">正在生成20组校园清新风格提示词，请稍候...</div></div>`;
+                countDisplay.innerText = '0 / 20';
+            }
+
+            function setupCopyButtons() {
+                document.querySelectorAll('.copy-btn').forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        const promptText = this.getAttribute('data-prompt');
+                        navigator.clipboard.writeText(promptText).then(() => {
+                            const originalText = this.innerHTML;
+                            this.innerHTML = '✓ 已复制';
+                            this.classList.add('copied');
+                            
+                            setTimeout(() => {
+                                this.innerHTML = originalText;
+                                this.classList.remove('copied');
+                            }, 2000);
+                        }).catch(() => {
+                            alert('复制失败');
+                        });
+                    });
+                });
+            }
+
+            function generatePrompts(spaceType, theme, content) {
+                const words = content.split(/[·,，\s\n]+/).filter(w => w.trim().length > 0);
+                const wordList = words.length > 0 ? words.join(' · ') : '阳光 · 自信 · 乐学 · 善思 · 友爱 · 向上 · 探索 · 创造';
+                
+                const prompts = [];
+                
+                // 校园清新风格材质与元素
+                const baseMaterials = [
+                    '浅原木色木饰面',
+                    '米白色环保烤漆板',
+                    '浅绿色艺术涂料',
+                    '淡蓝色微水泥',
+                    '浅橡木纹生态板',
+                    '浅黄色柔光烤漆板',
+                    '浅灰色软木板',
+                    '淡绿色环保涂料',
+                    '浅枫木贴面',
+                    '米色布艺硬包'
+                ];
+                
+                const cheerfulElements = [
+                    '彩色铅笔造型装饰',
+                    '花朵图案UV打印',
+                    '小动物剪影浮雕',
+                    '彩虹色块拼接',
+                    '云朵造型立体装饰',
+                    '树叶脉络图案',
+                    '彩色气球立体造型',
+                    '星星图案镂空',
+                    '阳光射线线条',
+                    '书本造型层板'
+                ];
+                
+                const accentColors = [
+                    '草绿色亚克力字',
+                    '天蓝色立体字',
+                    '鹅黄色烤漆字',
+                    '浅粉色亚克力字',
+                    '薄荷绿金属字',
+                    '橙黄色立体字',
+                    '浅紫色亚克力字',
+                    '青绿色烤漆字',
+                    '暖黄色发光字',
+                    '浅蓝色立体字'
+                ];
+                
+                const interactiveElements = [
+                    '可书写黑板漆区域',
+                    '磁吸照片展示区',
+                    '作品悬挂网格',
+                    '可更换学生作品框',
+                    '互动留言软木板',
+                    '植物盆栽搁板',
+                    '触摸感应发光点',
+                    '旋转式知识卡片',
+                    '拼图互动模块',
+                    '身高测量刻度'
+                ];
+                
+                const lights = [
+                    '柔和暖光筒灯',
+                    '嵌入式灯带洗墙',
+                    '自然光感照明',
+                    '防眩光射灯均匀照射',
+                    '隐藏式灯槽柔光',
+                    '云朵造型吸顶灯',
+                    '彩色透光片装饰灯',
+                    '重点区域射灯',
+                    '暗藏灯带营造氛围',
+                    '均匀面光源天花'
+                ];
+
+                for (let i = 0; i < 20; i++) {
+                    const material = baseMaterials[i % baseMaterials.length];
+                    const element = cheerfulElements[i % cheerfulElements.length];
+                    const accent = accentColors[i % accentColors.length];
+                    const interactive = interactiveElements[i % interactiveElements.length];
+                    const light = lights[i % lights.length];
+                    
+                    let prompt = '';
+                    
+                    if (i % 3 === 0) {
+                        prompt = `在${spaceType}，一面方正垂直的${material}文化墙，墙面点缀${element}，主题“${theme}”以${accent}突出，核心词“${wordList}”以活泼字体排列，设置${interactive}，${light}，整体明亮阳光、清爽简洁，适合教育环境，文化墙正面完全展示。`;
+                    } else if (i % 3 === 1) {
+                        prompt = `位于${spaceType}，${material}基底，${element}装饰其间，主题“${theme}”以${accent}呈现，核心词“${wordList}”错落分布，搭配${interactive}，${light}，色彩柔和明快，可施工落地，文化墙正面完全展示。`;
+                    } else {
+                        prompt = `${spaceType}内一面方正垂直的${material}文化墙，嵌入${element}元素，${accent}书写主题“${theme}”，核心词“${wordList}”以童趣字体展示，设置${interactive}，${light}，整体校园清新风格、明亮阳光，文化墙正面完全展示。`;
+                    }
+                    
+                    prompts.push(prompt);
+                }
+                
+                return prompts;
+            }
+
+            function renderPrompts(prompts) {
+                if (!prompts || prompts.length === 0) {
+                    promptsListDiv.innerHTML = `<div class="prompt-item" style="background: #f5fcf5; text-align: center; padding: 40px;"><div class="prompt-number">⚠️</div><div class="prompt-text" style="color: #9bc0b2;">生成失败，请重试</div></div>`;
+                    countDisplay.innerText = '0 / 20';
+                    return;
+                }
+
+                let html = '';
+                prompts.forEach((prompt, idx) => {
+                    const escapedPrompt = prompt.replace(/"/g, '&quot;');
+                    html += `
+                        <div class="prompt-item">
+                            <div class="prompt-number">第 ${idx+1} 组 · 正立面完全展示</div>
+                            <div class="prompt-text">${prompt}</div>
+                            <button class="copy-btn" data-prompt="${escapedPrompt}">📋 复制</button>
+                        </div>
+                    `;
+                });
+                
+                promptsListDiv.innerHTML = html;
+                countDisplay.innerText = `${prompts.length} / 20`;
+                setupCopyButtons();
+            }
+
+            function handleGenerate() {
+                const spaceType = spaceTypeInput.value.trim() || '小学教学楼走廊';
+                const theme = themeInput.value.trim() || '快乐学习 · 向阳生长';
+                const content = contentInput.value.trim() || '阳光 · 自信 · 乐学 · 善思 · 友爱 · 向上 · 探索 · 创造 · 感恩 · 担当';
+                
+                setLoading();
+                
+                setTimeout(() => {
+                    try {
+                        const prompts = generatePrompts(spaceType, theme, content);
+                        renderPrompts(prompts);
+                    } catch (e) {
+                        promptsListDiv.innerHTML = `<div class="prompt-item" style="background: #f5fcf5; text-align: center; padding: 40px;"><div class="prompt-number">❌</div><div class="prompt-text" style="color: #9bc0b2;">生成出错</div></div>`;
+                        countDisplay.innerText = '0 / 20';
+                        console.error(e);
+                    }
+                }, 150);
+            }
+
+            generateBtn.addEventListener('click', handleGenerate);
+            
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    handleGenerate();
+                }, 200);
+            });
+        })();
+    </script>
+</body>
+</html>
